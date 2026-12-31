@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #0b0d12;
+  --color-surface: #13161e;
+  --color-surface-elevated: #1a1e29;
+  --color-ivory: #f4f0e8;
+  --color-stone-muted: #a6a29a;
+  --color-champagne: #dfb468;
+  --color-champagne-hover: #ecc67f;
+}
+
+@layer base {
+  html {
+    background-color: #0b0d12;
+    color: #f4f0e8;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: #dfb468;
+  }
+
+  :focus-visible {
+    outline: 2px solid #dfb468;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle custom scrollbar for midnight aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0d12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 240, 232, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 180, 104, 0.4);
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes card-unfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-card-unfold {
+  animation: card-unfold 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 260ms ease-out both;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-unfold,
+  .animate-fade-in,
+  .animate-gentle-float {
+    animation: none;
+  }
+}
